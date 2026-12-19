@@ -1,126 +1,246 @@
 <?php
-
 include_once("Header.php");
 include_once("../DB_Files/db.php");
 
-if (isset($_REQUEST['submit'])) {
-    if (($_REQUEST['category'] == "") || ($_REQUEST['time'] == "")) {
-        $msg = '<div class="alert alert-warning col-sm-6 ml-2 m-2 mt-2">All Fields Required</div>';
+if (isset($_POST['submit'])) {
+
+    if ($_POST['category'] == "" || $_POST['time'] == "") {
+        $msg = "<div class='alert alert-warning text-center'>All Fields Required</div>";
     } else {
-        $category = $_REQUEST['category'];
-        $time = $_REQUEST['time'];
 
-        $sql = "INSERT INTO exam_category(exam_name,exam_time) VALUES ('$category','$time')";
+        $category = $_POST['category'];
+        $time = $_POST['time'];
 
-        if ($conn->query($sql) == TRUE) {
-            $msg = '<div class="alert alert-success col-sm-6 ml-5 mt-2 m-2">Category Added Successfully</div>';
-            echo '<meta http-equiv="refresh" content="3;"/>';
+        $sql = "INSERT INTO exam_category(exam_name, exam_time)
+                VALUES ('$category','$time')";
+
+        if ($conn->query($sql)) {
+            $msg = "<div class='alert alert-success text-center'>Category Added Successfully</div>";
         } else {
-            $msg = '<div class="alert alert-warning col-sm-6 ml-5 mt-2 m-2">Category Added Failed</div>';
+            $msg = "<div class='alert alert-danger text-center'>Insert Failed</div>";
         }
     }
 }
 ?>
+<?php include("back-button.php"); ?>
 
 
-<div class="col-sm-9 mt-5">
-    <br><br>
-    <div class="animated fadeIn">
+<style>
 
+/* =========================
+   GLOBAL
+========================= */
+body{
+    margin:0;
+    font-family:'Segoe UI',sans-serif;
+    background:linear-gradient(135deg,#fff5f5,#fffaf0);
+}
 
-        <div class="row">
-            <div class="col-lg-6">
-                <div class="card bg-transparent">
-                    <form action="" method="POST">
-                        <div class="card-header bg-dark text-light"><strong>Add Category</strong></div>
-                        <?php if (isset($msg)) {
-                            echo $msg;
-                        } ?>
-                        <div class="card-body card-block">
-                            <div class="form-group"><label for="company" class=" form-control-label"><b>Add Category</b> </label>
-                                <select class="form-control" name="category" id="category">
-                                    <?php
-                                    $sql = "SELECT * FROM course";
-                                    $result = $conn->query($sql);
-                                    while ($row = $result->fetch_assoc()) {
-                                    ?>
-                                        <option value="none" selected disabled hidden>--Select Category--</option>
-                                        <option value="<?php echo $row['course_name']; ?>"><?php echo $row['course_name']; ?></option> <?php } ?>
-                                </select>
-                            </div>
-                            <br>
-                            <div class="form-group"><label for="vat" class=" form-control-label"><b>Time in Minutes</b> </label><input placeholder="Time in Minute" type="text" id="time" name="time" class="form-control"></div>
-                            <div class="form-group">
-                                <br>
-                                <button type="submit" name="submit" class="btn btn-success">Add Exam</button>
-                            </div>
-                        </div>
-                    </form>
-                </div>
-            </div>
-            <div class="col-lg-6">
-                <div class="card bg-transparent">
-                    <div class="card-header bg-dark">
-                        <strong class="card-title text-light"> Categories</strong>
-                    </div>
-                    <div class="card-body">
-                        <?php
-                        $sql = "SELECT * FROM exam_category";
-                        $result = $conn->query($sql);
-                        if ($result->num_rows > 0) {
-                        ?>
-                            <table class="table ">
-                                <thead class="">
-                                    <tr>
-                                        <th class="text-dark fw-bolder" scope="col">ID</th>
-                                        <th class="text-dark fw-bolder" scope="col">Category Name</th>
-                                        <th class="text-dark fw-bolder" scope="col">Time</th>
-                                        <th class="text-dark fw-bolder" scope="col">Action</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    <?php while ($row = $result->fetch_assoc()) {
-                                        echo '<tr>';
-                                        echo '<th class="text-dark fw-bolder" scope="row">' . $row['id'] . '</th>';
-                                        echo '<td class="text-dark fw-bolder">' . $row['exam_name'] . '</td>';
-                                        echo '<td class="text-dark fw-bolder">' . $row['exam_time'] . '</td>';
-                                        echo '<td>';
-                                        echo '
-                <form action="editExam.php" method="POST" class="d-inline">
-                <input type="hidden" name="id" value=' . $row["id"] . '>
-                <button type="submit" class="btn btn-info mr-3" name="view" value="View"><i class="uil uil-pen"></i></button>
-                </form>
-                <form action="" method="POST" class="d-inline">
-                <input type="hidden" name="id" value=' . $row["id"] . '>
-                    <button type="submit" class="btn btn-secondary" name="delete" value="Delete">
-                        <i class="uil uil-trash-alt"></i>
-                    </button>
-                    </form>
-                </td>
-            </tr>';
-                                    } ?>
-                                </tbody>
-                            </table>
-                        <?php } else {
-                            echo "<p class='text-dark p-2 fw-bolder'>Exam Not Found. </p>";
-                        }
+/* =========================
+   MAIN CENTER LAYOUT
+========================= */
+.main-content{
+    width:100%;
+    min-height:100vh;
+    padding:100px 20px 30px;
 
-                        if (isset($_REQUEST['delete'])) {
-                            $sql = "DELETE FROM exam_category WHERE id={$_REQUEST['id']}";
-                            if ($conn->query($sql) == TRUE) {
-                                echo '<meta http-equiv="refresh" content="0;URL=?deleted"/>';
-                            } else {
-                                echo "Delete Failed";
-                            }
-                        }
+    display:flex;
+    justify-content:center;
+    align-items:flex-start;
 
-                        ?>
-                    </div>
-                </div>
-            </div>
+    margin-left:0 !important;
+}
 
+/* container */
+.container-box{
+    width:100%;
+    max-width:1100px;
+}
 
+/* =========================
+   CARD STYLE
+========================= */
+.card-box{
+    background:white;
+    padding:25px;
+    border-radius:20px;
+    box-shadow:0 12px 35px rgba(0,0,0,0.12);
+    transition:0.3s;
+}
 
+.card-box:hover{
+    transform:translateY(-5px);
+}
 
-        </div>
-    </div>
+/* title */
+.card-title{
+    background:linear-gradient(45deg,#ff3b3b,#ff9800,#ffc107);
+    color:white;
+    padding:10px;
+    border-radius:10px;
+    font-weight:bold;
+    text-align:center;
+    margin-bottom:15px;
+}
+
+/* input */
+.form-control{
+    border-radius:10px !important;
+    padding:10px;
+}
+
+/* button */
+.btn-success{
+    background:linear-gradient(45deg,#ff3b3b,#ff7a00,#ffc107) !important;
+    border:none !important;
+    border-radius:10px !important;
+}
+
+/* table */
+.table{
+    background:white;
+    border-radius:10px;
+    overflow:hidden;
+}
+
+/* delete/edit buttons */
+.btn-info, .btn-secondary{
+    border-radius:8px !important;
+}
+
+</style>
+
+<!-- ================= MAIN CONTENT ================= -->
+<div class="main-content">
+
+<div class="container-box">
+
+<div class="row">
+
+<!-- ================= LEFT FORM ================= -->
+<div class="col-lg-6 mb-4">
+
+<div class="card-box">
+
+<div class="card-title">➕ Add Exam Category</div>
+
+<?php if(isset($msg)) echo $msg; ?>
+
+<form method="POST">
+
+    <label><b>Select Course</b></label>
+    <select class="form-control mb-3" name="category">
+
+        <option disabled selected>-- Select Category --</option>
+
+        <?php
+        $sql = "SELECT * FROM course";
+        $result = $conn->query($sql);
+
+        while($row = $result->fetch_assoc()){
+            echo "<option value='{$row['course_name']}'>{$row['course_name']}</option>";
+        }
+        ?>
+
+    </select>
+
+    <label><b>Time (Minutes)</b></label>
+    <input type="text" name="time" class="form-control mb-3" placeholder="Enter Time">
+
+    <button type="submit" name="submit" class="btn btn-success w-100">
+        Add Exam
+    </button>
+
+</form>
+
+</div>
+
+</div>
+
+<!-- ================= RIGHT TABLE ================= -->
+<div class="col-lg-6 mb-4">
+
+<div class="card-box">
+
+<div class="card-title">📋 Categories</div>
+
+<?php
+$sql = "SELECT * FROM exam_category";
+$result = $conn->query($sql);
+
+if($result->num_rows > 0){
+?>
+
+<table class="table table-bordered text-center mt-2">
+
+<thead>
+<tr>
+<th>ID</th>
+<th>Name</th>
+<th>Time</th>
+<th>Action</th>
+</tr>
+</thead>
+
+<tbody>
+
+<?php while($row = $result->fetch_assoc()){ ?>
+
+<tr>
+<td><?php echo $row['id']; ?></td>
+<td><?php echo $row['exam_name']; ?></td>
+<td><?php echo $row['exam_time']; ?></td>
+
+<td>
+
+<form action="editExam.php" method="POST" class="d-inline">
+    <input type="hidden" name="id" value="<?php echo $row['id']; ?>">
+    <button class="btn btn-info">✏️</button>
+</form>
+<br><br>
+
+<form action="" method="POST" class="d-inline">
+    <input type="hidden" name="id" value="<?php echo $row['id']; ?>">
+    <button class="btn btn-secondary" name="delete">🗑</button>
+</form>
+
+</td>
+</tr>
+
+<?php } ?>
+
+</tbody>
+
+</table>
+
+<?php } else { ?>
+    <div class="alert alert-info text-center">No Exam Found</div>
+<?php } ?>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<?php
+/* ================= DELETE ================= */
+if(isset($_POST['delete'])){
+
+    $id = $_POST['id'];
+
+    $sql = "DELETE FROM exam_category WHERE id='$id'";
+
+    if($conn->query($sql)){
+        echo "<script>window.location='Exam.php';</script>";
+    } else {
+        echo "<script>alert('Delete Failed');</script>";
+    }
+}
+
+include_once("Footer.php");
+?>

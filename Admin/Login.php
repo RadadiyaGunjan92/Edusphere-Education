@@ -1,5 +1,6 @@
 <?php
 session_start();
+include_once("Header.php");
 include("../DB_Files/db.php");
 $errors=[];
 
@@ -95,3 +96,6 @@ if(isset($_POST['login'])){
 </body>
 
 </html>
+<?php
+include_once("Footer.php")
+?>

@@ -1,0 +1,125 @@
+/* 🔥 PREMIUM ADMIN UI */
+
+body{
+    font-family:'Segoe UI',sans-serif;
+    background: linear-gradient(135deg,#fff5f5,#fffaf0);
+}
+
+/* =========================
+   MAIN CONTAINER
+========================= */
+.container-box{
+    width:100%;
+}
+
+/* =========================
+   CARD BIG (FOR FORMS)
+========================= */
+.card-box{
+    width:100%;
+    max-width:900px;
+    margin:30px auto;
+    background:white;
+    padding:30px;
+    border-radius:20px;
+    box-shadow:0 15px 40px rgba(0,0,0,0.12);
+    transition:0.3s;
+}
+
+.card-box:hover{
+    transform:translateY(-5px);
+}
+
+/* =========================
+   SMALL CARD (CERTIFICATE / MINI FORM)
+========================= */
+.card-small{
+    width:100%;
+    max-width:500px;
+    margin:40px auto;
+    background:white;
+    padding:25px;
+    border-radius:18px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.1);
+}
+
+/* =========================
+   TITLE BAR
+========================= */
+.card-title{
+    background:linear-gradient(45deg,#ff3b3b,#ff9800,#ffc107);
+    color:white;
+    padding:12px;
+    border-radius:10px;
+    text-align:center;
+    font-weight:bold;
+    margin-bottom:20px;
+}
+
+/* =========================
+   INPUT FIELD
+========================= */
+.form-control{
+    border-radius:10px !important;
+    padding:10px;
+    border:1px solid #ddd;
+}
+
+.form-control:focus{
+    border-color:#ff9800;
+    box-shadow:0 0 8px rgba(255,152,0,0.4);
+}
+
+/* =========================
+   BUTTON (GLOBAL)
+========================= */
+.btn-theme,
+.btn-primary,
+.btn-danger{
+    background:linear-gradient(45deg,#ff3b3b,#ff7a00,#ffc107) !important;
+    border:none !important;
+    color:white !important;
+    padding:10px 25px;
+    border-radius:10px !important;
+    font-weight:600;
+    transition:0.3s;
+}
+
+.btn-theme:hover,
+.btn-primary:hover,
+.btn-danger:hover{
+    transform:scale(1.05);
+    background:linear-gradient(45deg,#ff7a00,#ffc107) !important;
+}
+
+/* =========================
+   TABLE STYLE
+========================= */
+.table{
+    background:white;
+    border-radius:10px;
+    overflow:hidden;
+}
+
+/* =========================
+   WIDTH FIX (IMPORTANT)
+========================= */
+.main-content{
+    margin-left:230px;
+    padding:30px;
+}
+
+/* =========================
+   MOBILE RESPONSIVE
+========================= */
+@media(max-width:768px){
+    .main-content{
+        margin-left:0;
+        padding:15px;
+    }
+
+    .card-box,
+    .card-small{
+        max-width:100%;
+    }
+}

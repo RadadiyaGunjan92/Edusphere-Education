@@ -4,13 +4,13 @@
     <div class="container footer__container">
         <div class="footer__1">
         <a class="footer__logo" href="index.php">
-                <h4>Imperial Education Center</h4> 
-                <p>Education is the place where learning begins but ends nowhere.</p>
+                <h4>Edusphere Education Center</h4> 
+                <p>Edusphere Education is the place where learning begins but ends nowhere.</p>
             </a>
         </div>
 
         <div class="footer__2">
-            <h4>Permalinks</h4>
+            <h4>links</h4>
             <ul class="permalinks">
             <li><a href="index.php">Home</a></li>
             <li><a href="About.php">About</a></li>
@@ -31,9 +31,9 @@
         <div class="footer__4">
             <h4>Contact Us</h4>
             <div>
-                <p>+9411-2324345</p>
+                <p>+91 9499800292</p>
                 <br>
-                <p>Info@Imperial@gmail.com</p>
+                <p>Info@edusphere@gmail.com</p>
             </div>
 
             <ul class="footer__socials">
@@ -46,8 +46,8 @@
 
     </div>
     <div class="footer__copyright">
-            <small>Copyright &copy; Imperial Academy</small>
-            <li><a href ="Admin/Login.php">Admin Login</a></li>
+            <small>Copyright &copy; Edusphere Academy</small>
+            <li><a href ="Admin/Login.php";">Admin Login</a></li>
         </div>
 </footer>    
 </body>

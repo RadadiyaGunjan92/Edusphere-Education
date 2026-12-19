@@ -38,6 +38,8 @@ if (isset($_REQUEST['view'])) {
 
 
 ?>
+<?php include("back-button.php"); ?>
+
 
 <div class="col-sm-6 mt-5 jumbotron">
     <h3 class="text-center">Edit <?php if (isset($row['catergory'])) {

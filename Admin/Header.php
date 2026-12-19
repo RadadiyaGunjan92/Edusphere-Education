@@ -1,166 +1,198 @@
 <?php 
-// if(!isset($_SESSION)){
-//     session_start();
-// }
-
 session_start();
 if (!isset($_SESSION['id'])) {
     header('Location:Index.php');
+    exit;
 }
 ?>
+
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Admin Panel</title>
-    <!-- Bootstrap  -->
-    <link rel="stylesheet" href="../bootstrap/css/bootstrap.min.css">
-    <!-- Custom CSS -->
-    <link rel="stylesheet" href="CSS/Header.css">
-    <!-- Icons -->
-    <link rel="stylesheet" href="https://unicons.iconscout.com/release/v2.1.6/css/unicons.css">
+<meta charset="UTF-8">
+<title>Admin Panel</title>
+
+<link rel="stylesheet" href="../bootstrap/css/bootstrap.min.css">
+<link rel="stylesheet" href="CSS/Header.css">
+<link rel="stylesheet" href="admin-style.css">
+<link rel="stylesheet" href="https://unicons.iconscout.com/release/v2.1.6/css/unicons.css">
+
+<style>
+
+/* ================= RESET ================= */
+body{
+    margin:0;
+    font-family:'Segoe UI',sans-serif;
+}
+
+/* ================= NAVBAR ================= */
+.navbar{
+    background:#363636;
+    height:100px;
+    position:fixed;
+    width:100%;
+    z-index:1000;
+    display:flex;
+    align-items:center;
+}
+
+/* LEFT SECTION */
+.nav-left{
+    display:flex;
+    flex-direction:column;
+    padding-left:20px;
+}
+
+.button-row{
+    display:flex;
+    gap:10px;
+    align-items:center;
+}
+
+/* TITLE */
+.brand-title{
+    color:white;
+    font-weight:bold;
+    font-size:18px;
+}
+
+/* ================= BUTTONS ================= */
+.menu-btn,
+.back-btn{
+    margin-top:5px;
+    background:linear-gradient(45deg,#ff3b3b,#ff7a00,#ffc107);
+    border:none;
+    color:white;
+    padding:6px 12px;
+    border-radius:8px;
+    font-size:13px;
+    cursor:pointer;
+    width:fit-content;
+    transition:0.3s;
+}
+
+/* default state */
+.back-btn{
+    display:none;
+}
+
+/* ================= SIDEBAR ================= */
+.sidebar{
+    position:fixed;
+    top:80px;
+    left:-250px;
+    width:230px;
+    height:100vh;
+    background:#1f2937;
+    padding:15px;
+    transition:0.3s ease;
+    z-index:999;
+    overflow-y:auto;
+}
+
+.sidebar.active{
+    left:0;
+}
+
+.sidebar a{
+    display:block;
+    color:#cbd5e1;
+    padding:10px;
+    margin-bottom:6px;
+    text-decoration:none;
+    border-radius:8px;
+}
+
+.sidebar a:hover{
+    background:linear-gradient(45deg,#ff7a00,#ffc107);
+    color:white;
+}
+
+/* ================= MAIN CONTENT ================= */
+.main-content{
+    padding:100px 20px 20px;
+}
+
+/* FIX SHIFT ISSUE */
+body.sidebar-open .main-content{
+    margin-left:0 !important;
+}
+
+</style>
+
 </head>
+
 <body>
-    <!-- Top Navbar -->
-    <nav class="navbar navbar-dark fixed-top p-0 shadow" style="background-color: #363636;">
-        <a href="Dashboard.php" class="navbar-brand col-sm-3 col-md-2 mr-0" style="padding-left: 20px; height:80px;">Imperial <small class="text-white">Admin Panel</small></a>
-    </nav>
 
+<!-- ================= NAVBAR ================= -->
+<nav class="navbar">
 
-    <div class="container-fluid mb-5" style="margin-top: 60px;">
-        <div class="row">
-            <nav class="col-sm-3 col-md-2 sidebar py-5d-print-none" style="padding-top:40px; margin-left:-20px;">
-                <div  class="sidebar-sticky">
-                    <ul class="nav flex-column">
-                        <li class="nav-item">
-                            <a href="Dashboard.php" class="nav-link">
-                                <i class="uil uil-tachometer-fast-alt"></i>
-                                <b>Dashboard</b>
-                            </a>
-                        </li>
+    <div class="nav-left">
 
+        <div class="brand-title">
+        <h3>Edusphere <small>Admin Panel</small></h3>
+    </div>
 
-                        <li class="nav-item">
-                            <a href="Course.php" class="nav-link">
-                                <i class="uil uil-accessible-icon-alt"></i>
-                                <b>Courses</b>
-                            </a>
-                        </li>
+    <div class="button-row">
 
+        <button class="menu-btn" id="menuBtn" onclick="openSidebar()">
+            ☰ Menu
+        </button>
 
+        <button class="back-btn" id="backBtn" onclick="goBack()">
+            ← Back
+        </button>
 
-                        <li class="nav-item">
-                            <a href="Lesson.php" class="nav-link">
-                                <i class="uil uil-accessible-icon-alt"></i>
-                                <b>Lessons</b>
-                            </a>
-                        </li>
+    </div>
 
+    </div>
 
-                        <li class="nav-item">
-                            <a href="Students.php" class="nav-link">
-                                <i class="uil uil-user"></i>
-                                <b>Students</b>
-                            </a>
-                        </li>
+</nav>
 
-                        <li class="nav-item">
-                            <a href="Exam.php" class="nav-link">
-                            <i class="uil uil-plus"></i>
-                                <b>Add Quiz Category</b>
-                            </a>
-                        </li>
+<!-- ================= SIDEBAR ================= -->
+<div class="sidebar" id="sidebar">
 
-                        <li class="nav-item">
-                            <a href="AddQuizz.php" class="nav-link">
-                            <i class="uil uil-plus-circle"></i>
-                                <b>Add Quiz</b>
-                            </a>
-                        </li>
+    <a href="Dashboard.php">🏠 Dashboard</a>
+    <a href="Course.php">📚 Courses</a>
+    <a href="Lesson.php">📘 Lessons</a>
+    <a href="Students.php">👨‍🎓 Students</a>
+    <a href="Exam.php">➕ Quiz Category</a>
+    <a href="AddQuizz.php">🧠 Quiz</a>
+    <a href="Result.php">📊 Results</a>
+    <a href="AddCertificate.php">🎓 Certificate</a>
+    <a href="Lectures.php">🎥 Lectures</a>
+    <a href="Blog.php">📝 Blogs</a>
+    <a href="SellReport.php">💰 Report</a>
+    <a href="PaymentStatus.php">💳 Payment</a>
+    <a href="Feedback.php">⭐ Feedback</a>
+    <a href="Messages.php">📩 Messages</a>
+    <a href="ChangePass.php">🔑 Change Password</a>
+    <a href="Logout.php">🚪 Logout</a>
 
-                        <li class="nav-item">
-                            <a href="Result.php" class="nav-link">
-                            <i class="uil uil-file-landscape-alt"></i>
-                                <b>All Result</b>
-                            </a>
-                        </li>
+</div>
 
-                        <li class="nav-item">
-                            <a href="AddCertificate.php" class="nav-link">
-                            <i class="uil uil-award-alt"></i>
-                                <b>Add Certificate</b>
-                            </a>
-                        </li>
+<script>
 
-                        <li class="nav-item">
-                            <a href="Lectures.php" class="nav-link">
-                            <i class="uil uil-user-plus"></i>
-                                <b>Lectures</b>
-                            </a>
-                        </li>
+/* OPEN SIDEBAR */
+function openSidebar(){
+    document.getElementById("sidebar").classList.add("active");
+    document.body.classList.add("sidebar-open");
 
+    document.getElementById("menuBtn").style.display = "none";
+    document.getElementById("backBtn").style.display = "inline-block";
+}
 
-                        <li class="nav-item">
-                            <a href="Blog.php" class="nav-link">
-                            <i class="uil uil-blogger-alt"></i>
-                                <b>Blogs</b>
-                            </a>
-                        </li>
+/* CLOSE SIDEBAR */
+function goBack(){
+    document.getElementById("sidebar").classList.remove("active");
+    document.body.classList.remove("sidebar-open");
 
+    document.getElementById("menuBtn").style.display = "inline-block";
+    document.getElementById("backBtn").style.display = "none";
+}
 
-                        <li class="nav-item">
-                            <a href="SellReport.php" class="nav-link">
-                                <i class="uil uil-analysis"></i>
-                                <b>Report</b>
-                            </a>
-                        </li>
+</script>
 
-
-                        <li class="nav-item">
-                            <a href="PaymentStatus.php" class="nav-link">
-                                <i class="uil uil-invoice"></i>
-                                <b>Payment Status</b>
-                            </a>
-                        </li>
-
-                        <li class="nav-item">
-                            <a href="Feedback.php" class="nav-link">
-                                <i class="uil uil-feedback"></i>
-                                <b>Feedback</b>
-                            </a>
-                        </li>
-
-
-                        <li class="nav-item">
-                            <a href="Messages.php" class="nav-link">
-                            <i class="uil uil-envelope-add"></i>
-                                <b>Messages</b>
-                            </a>
-                        </li>
-
-                        <li class="nav-item">
-                            <a href="ChangePass.php" class="nav-link">
-                                <i class="uil uil-key-skeleton"></i>
-                                <b>Change Password</b>
-                            </a>
-                        </li>
-
-                        <li class="nav-item">
-                            <a href="Logout.php" class="nav-link">
-                                <i class="uil uil-sign-out-alt"></i>
-                                <b>Log Out</b>
-                            </a>
-                        </li>
-                    </ul>
-                </div>
-            </nav>
-
-
-
-            
-
-
-            
+</body>
+</html>

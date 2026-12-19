@@ -58,6 +58,75 @@
     margin-top: 1rem;
 }
 
+/* Mentor Section */
+.mentor {
+    background: var(--color-light);
+    padding: 5rem 0;
+    text-align: center;
+}
+
+.mentor__container {
+    display: flex;
+    justify-content: center;
+}
+
+/* SIDE BY SIDE CARD */
+.mentor__member {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    background: var(--color-bg);
+    padding: 2rem 3rem;
+    border-radius: 1rem;
+    border: 2px solid #f36b2c; /* purple */
+    width: 650px;
+    transition: 0.4s ease;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+/* Hover */
+.mentor__member:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 35px rgba(0,0,0,0.25);
+}
+
+/* Square image like team - no border */
+.mentor__member-image img {
+    filter: saturate(0);   /* black & white */
+    width: 200px;
+    height: 200px;
+    margin: auto;
+    border-radius: 0;      /* square */
+    object-fit: cover;
+}
+
+/* Hover → color */
+.mentor__member-image:hover img {
+    filter: saturate(1);
+    transition: 0.4s;
+}
+
+/* INFO RIGHT SIDE */
+.mentor__member-info {
+    text-align: left;
+}
+
+.mentor__member-info h4 {
+    font-size: 1.6rem;
+    margin-bottom: 0.3rem;
+}
+
+.mentor__role {
+    color: #fc8803;
+    font-weight: 600;
+    margin-bottom: 0.6rem;
+}
+
+.mentor__desc {
+    font-size: 0.95rem;
+    color: #555;
+    line-height: 1.5;
+}
 
 /* Team */
 
@@ -68,20 +137,24 @@
 
 .team__container {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(5, 1fr);
     gap: 2rem;
+    justify-content: center;
+    justify-items: center;
 }
 
 .team__member {
     background: var(--color-bg);
     padding: 2rem;
-    border: 1px solid transparent;
+    /* border: 1px solid transparent; */
+    border: 2px solid #f36b2c;
     transition: all 400ms ease;
+    border-radius: 1rem;
 }
 
 .team__member:hover {
-    background: transparent;
-    border-color: var(--color-black);
+    transform: translateY(-8px);
+    box-shadow: 0 20px 35px rgba(0,0,0,0.25);
 }
 
 .team__member-image img {

@@ -216,6 +216,9 @@ if (isset($_POST['signup'])) {
                     </button>
 
             </form>
+            <!-- <button class="cta" onclick="window.location.href='Admin/index.php'">
+    <span>Admin Login</span>
+</button> -->
         </div>
 
         <!-- Overlay -->
@@ -252,7 +255,31 @@ if (isset($_POST['signup'])) {
             </div>
         </div>
     </div>
-
+<!-- ✅ Admin Login Button BELOW CARD -->
+<div style="text-align:center; margin-top:20px;">
+    <button type="button"
+        onclick="window.location.href='Admin/index.php'"
+        style="
+            background: linear-gradient(45deg, #f5d020, #d7502b);
+            color: white;
+            padding: 16px 40px;
+            font-size: 1.1rem;
+    font-family: 'Segoe UI';
+    font-weight: bold;
+            /* font-family: 'Segoe UI'; */
+            /* font-size: 18px; */
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: 0.3s ease;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.3);
+        "
+        onmouseover="this.style.transform='scale(1.08)'"
+        onmouseout="this.style.transform='scale(1)'"
+    >
+        Admin Login →
+    </button>
+</div>
 </div>
 <script src="js/Custom.js"></script>
 <!-- <script src="custom.js"></script> -->

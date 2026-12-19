@@ -16,7 +16,7 @@ include_once("DB_Files/db.php");
         </div>
         <div class="about__achievements-right">
             <h1>Achievements</h1>
-            <p>Our global community and our course catalog get bigger every day.Check out our latest numbers as of December 2021.</p>
+            <p>Our global community and our course catalog get bigger every day.Check out our latest numbers as of December 2025.</p>
             <div class="achievements__cards">
                 <article class="achievements__card">
                     <span class="achievement__icon">
@@ -44,6 +44,29 @@ include_once("DB_Files/db.php");
 
             </div>
         </div>
+    </div>
+</section>
+
+<!-- Mentor Section -->
+<section class="mentor reveal">
+    <h2>Our Mentor</h2>
+
+    <div class="container mentor__container">
+        <article class="mentor__member">
+
+            <div class="mentor__member-image">
+                <img src="Images/Lectures/Ritikamaam2.jpeg" alt="">
+            </div>
+
+            <div class="mentor__member-info">
+                <h4>Asst. Prof. Ritika Savaliya</h4>
+                <p class="mentor__role">Project Mentor</p>
+                <p class="mentor__desc">
+                    Guiding students in building practical, industry-ready web development projects.
+                </p>
+            </div>
+
+        </article>
     </div>
 </section>
 
@@ -83,8 +106,8 @@ include_once("DB_Files/db.php");
         <article class="faq">
             <div class="faq__icon"><i class="uil uil-plus"></i></div>
             <div class="question__answer ">
-                <h4>What do Imperial courses include?</h4>
-                <p>Each Imperial course is created, owned and managed by the instructor(s). The foundation of each Imperial course are its lectures, which can include videos. In addition, instructors can add resources and various types of practice activities, as a way to enhance the learning experience of students. </p>
+                <h4>What do Edusphere courses include?</h4>
+                <p>Each Edusphere course is created, owned and managed by the instructor(s). The foundation of each Edusphere course are its lectures, which can include videos. In addition, instructors can add resources and various types of practice activities, as a way to enhance the learning experience of students. </p>
             </div>
         </article>
 
@@ -100,7 +123,7 @@ include_once("DB_Files/db.php");
             <div class="faq__icon"><i class="uil uil-plus"></i></div>
             <div class="question__answer ">
                 <h4>How can I pay for a course?</h4>
-                <p>Imperial supports several different payment methods, depending on your account country and location. </p>
+                <p>Edusphere supports several different payment methods, depending on your account country and location. </p>
             </div>
         </article>
 
@@ -108,7 +131,7 @@ include_once("DB_Files/db.php");
             <div class="faq__icon"><i class="uil uil-plus"></i></div>
             <div class="question__answer ">
                 <h4>What if I don’t like a course I purchased?</h4>
-                <p>We want you to be satisfied, so all eligible courses purchased on Imperial can be refunded within 30 days.</p>
+                <p>We want you to be satisfied, so all eligible courses purchased on Edusphere can be refunded within 30 days.</p>
             </div>
         </article>
 
@@ -123,7 +146,7 @@ include_once("DB_Files/db.php");
         <article class="faq">
             <div class="faq__icon"><i class="uil uil-plus"></i></div>
             <div class="question__answer ">
-                <h4>Do I have to start my Imperial course at a certain time? </h4>
+                <h4>Do I have to start my Edusphere course at a certain time? </h4>
                 <p>If you find you have a question about a paid course while you are taking it, you can search for answers to your question in the Q&A or ask the instructor. </p>
             </div>
         </article>
@@ -131,8 +154,8 @@ include_once("DB_Files/db.php");
         <article class="faq">
             <div class="faq__icon"><i class="uil uil-plus"></i></div>
             <div class="question__answer ">
-                <h4>Do I have to start my Imperial course at a certain time? And how long do I have to complete it?</h4>
-                <p>As noted above, there are no deadlines to begin or complete the course. Even after you complete the course you will continue to have access to it, provided that your account is in good standing, and Imperial continues to have a license to the course. </p>
+                <h4>Do I have to start my Edusphere course at a certain time? And how long do I have to complete it?</h4>
+                <p>As noted above, there are no deadlines to begin or complete the course. Even after you complete the course you will continue to have access to it, provided that your account is in good standing, and Edusphere continues to have a license to the course. </p>
             </div>
         </article>
 

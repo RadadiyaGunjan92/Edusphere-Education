@@ -17,8 +17,8 @@
     <nav>
         <div class="container nav__container">
             <a class="custom__links" href="index.php">
-                <h4 class="title">Edusphere <br> <h5>Educational Center</h5> </h4> 
-                <!-- <img src="Img/logo.png" alt="" class="title" > -->
+                <!-- <h4 class="title">Edusphere <br> <h5>Educational Center</h5> </h4>  -->
+                <img src="Img/logo1.jpeg" alt="" class="title" >
             </a>
             <ul class="nav__menu">
                 <li>

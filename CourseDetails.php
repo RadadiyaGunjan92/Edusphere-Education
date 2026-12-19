@@ -42,7 +42,7 @@ if(isset($_REQUEST['view'])){
             <div class="c-name">
                 <h3><?php echo $row['course_name'] ?></h3>
             </div>
-            <span class="price">&#36;<?php echo $row['course_price'] ?></span>
+            <span class="price">&#8377;<?php echo $row['course_price'] ?></span>
         </div>
         <h3>Instructor Name</h3>
         <div class="tutor">

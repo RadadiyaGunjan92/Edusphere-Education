@@ -38,7 +38,8 @@ body {
     font-size: 45px;
     margin-bottom: 1.25rem;
     font-weight: 900;
-    font-family: 'Smooch Sans', sans-serif;
+    /* font-family: 'Smooch Sans', sans-serif; */
+    font-family: 'Segoe UI';
     color: #d7502b;
 }
 
@@ -170,7 +171,7 @@ body {
     color: var(--white);
     cursor: pointer;
     font-size: 1.1rem;
-    font-family: 'Smooch Sans', sans-serif;
+    font-family: 'Segoe UI';
     font-weight: bold;
     letter-spacing: 0.1rem;
     padding: 0.9rem 4rem;
@@ -691,4 +692,26 @@ CORE STYLES
     margin-top: 1.25rem;
     margin-right: 1.5rem;
     font-size: var(--pageToggleTextFontSize);
+}
+
+
+
+
+
+
+.admin-btn {
+    background: linear-gradient(45deg, #2196F3, #0D47A1);
+    color: white;
+    padding: 12px 30px;
+    font-size: 16px;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: 0.3s ease;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+.admin-btn:hover {
+    background: linear-gradient(45deg, #0D47A1, #2196F3);
+    transform: scale(1.05);
 }

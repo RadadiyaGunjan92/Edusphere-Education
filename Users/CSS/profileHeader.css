@@ -1,40 +1,184 @@
 @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic&display=swap');
-.navbar-brand {
-    font-size: 2rem;
-    font-weight: bold;
-    color: #ffffff;
-}
 
+/* 🌈 BODY */
 body {
     font-family: 'IBM Plex Sans Arabic', sans-serif;
+    background: linear-gradient(135deg, #fdfbfb, #ebedee);
+    margin: 0;
+    padding: 0;
+    padding-top: 70px;
+    overflow-x: hidden;
 }
 
-
-/* plus button add */
-
-.box {
+/* NAVBAR */
+.navbar {
+    height: 70px;
+    background: linear-gradient(45deg, #0d6efd, #6610f2);
     position: fixed;
-    bottom: 10px;
-    right: 20px;
-    margin-bottom: 30px;
+    width: 100%;
+    z-index: 1000;
 }
 
-i {
-    font-size: 1.5rem;
+/* SIDEBAR */
+.sidebar{
+    position:fixed;
+    top:70px;
+    left:-230px;   /* 🔥 hidden by default */
+    width:230px;
+    height:calc(100vh - 70px);
+
+    background:#1f2937;
+    padding:15px;
+
+    transition:0.35s ease;   /* 🔥 smooth animation */
+    z-index:999;
+    overflow-y:auto;
 }
 
-small {
-    font-size: 1.2rem;
+/* OPEN STATE */
+.sidebar.active{
+    left:0;   /* 🔥 slide in */
 }
 
-::-webkit-scrollbar {
-    display: none;
+/* LINKS EFFECT */
+.sidebar .nav-link{
+    color:#cbd5e1;
+    padding:12px;
+    border-radius:8px;
+    display:block;
+    margin-bottom:6px;
+    text-decoration:none;
+    transition:0.3s;
 }
 
-textarea {
-    resize: none;
+.sidebar .nav-link:hover{
+    background:linear-gradient(45deg,#ff7a00,#ffc107);
+    color:white;
+    transform:translateX(5px); /* 🔥 small movement effect */
 }
 
-p {
-    color: black;
+/* ACTIVE BODY LOCK (optional) */
+body.sidebar-open{
+    overflow:hidden;
+}
+
+/* MAIN */
+.main-content {
+    margin-left: 230px;
+    padding: 30px;
+    width: calc(100% - 230px);
+    position: relative;
+    z-index: 10;
+}
+
+/* CARD */
+.card-ui {
+    background: rgba(255,255,255,0.9);
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+    margin-bottom: 20px;
+    backdrop-filter: blur(10px);
+    position: relative;
+    z-index: 10;
+}
+
+/* BUTTON */
+.btn {
+    border-radius: 8px;
+    font-weight: 500;
+}
+
+/* TABLE */
+.table {
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.table th {
+    background: #0d6efd;
+    color: white;
+}
+
+/* FORM */
+input, textarea {
+    border-radius: 8px !important;
+}
+
+/* 🎯 FLOATING EMOJIS */
+body::before {
+    content: "🎓 📚 💻 ✏️ 🧑‍🎓 📖 📝";
+    position: fixed;
+    top: 20%;
+    left: 10%;
+    font-size: 40px;
+    opacity: 0.15;
+    animation: float 15s infinite linear;
+    z-index: 1;
+}
+
+body::after {
+    content: "📊 🧠 🎯 📘 📙 📗";
+    position: fixed;
+    bottom: 10%;
+    right: 10%;
+    font-size: 40px;
+    opacity: 0.15;
+    animation: float2 18s infinite linear;
+    z-index: 1;
+}
+
+/* ANIMATION */
+@keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-40px); }
+    100% { transform: translateY(0px); }
+}
+
+@keyframes float2 {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(40px); }
+    100% { transform: translateY(0px); }
+}
+
+/* 🖼️ FLOATING IMAGE */
+.page-img {
+    position: fixed;
+    right: 30px;
+    bottom: 20px;
+    width: 260px; /* 🔥 balanced size */
+    opacity: 0.95;
+    z-index: 5;
+    animation: floatImg 6s ease-in-out infinite;
+}
+
+@keyframes floatImg {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-15px); }
+    100% { transform: translateY(0px); }
+}
+
+/* 📱 MOBILE */
+@media(max-width:768px){
+
+    .sidebar {
+        position: relative;
+        width: 100%;
+        height: auto;
+    }
+
+    .main-content {
+        margin-left: 0;
+        width: 100%;
+        padding: 15px;
+    }
+
+    .page-img{
+        position: relative;
+        width: 100%;
+        max-width:220px;
+        margin:20px auto;
+        display:block;
+    }
 }
